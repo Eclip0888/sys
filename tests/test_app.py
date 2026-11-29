@@ -47,7 +47,10 @@ def test_fast_tap_counts_as_possible_guess(client):
     page = client.post("/ask", data={"prompt": "Explain loops"}, follow_redirects=True).data.decode()
     iid = int(re.search(r"/respond/(\d+)", page).group(1))
     page = client.post(f"/respond/{iid}", data={"choice": 0, "elapsed_ms": 800}, follow_redirects=True).data.decode()
-    assert "possible guess" in page
+    assert "possible guess" in page and "Uncertain (rapid guess)" in page
+    with client.app.app_context():
+        it = db.session.get(Interaction, iid)
+        assert it.w < 1.0 and it.label == "Uncertain (rapid guess)"
     with client.app.app_context():
         assert db.session.get(Interaction, iid).w == 0.2
 

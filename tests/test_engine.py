@@ -109,8 +109,9 @@ def test_complexity_features_and_markdown_stripping():
     assert question_length("What is it?", ["A one", "B", "C", "D"]) == 8
 
 
-def test_rapid_guess_never_labelled_understood():
-    assert engine.label(0.95, rapid=True) == "Partly understood"
+def test_rapid_guess_labelled_uncertain():
+    assert engine.label(0.95, rapid=True) == engine.UNCERTAIN
+    assert engine.label(0.05, rapid=True) == engine.UNCERTAIN
     easy = dict(MID, fkgl=MID["fkgl"] - 2 * P.sd[0], level=1)
     ev = engine.evaluate([{"x": 1, "b": 0.0, "w": 1.0}] * 5, easy, False, 0.5, 40, P)
-    assert ev.rapid and ev.label != "Understood"
+    assert ev.rapid and ev.label == engine.UNCERTAIN and 0 <= ev.score <= 1

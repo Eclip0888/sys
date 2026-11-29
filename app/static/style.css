@@ -118,6 +118,8 @@ code { background: #f0f2f5; padding: 1px 5px; border-radius: 4px; font-size: 13p
 .pill-label { font-weight: 800; padding: 3px 10px; border-radius: 999px; font-size: 14px; }
 .pill-label.u { background: #e3f6ee; color: #137a52; } .pill-label.p { background: #fff4e0; color: #9a5b00; }
 .pill-label.n { background: #fde8e8; color: #b42318; }
+.pill-label.g { background: #eef0f3; color: #475467; }
+.scorebar .g { background: #98a2b3; }
 .scorebar { flex: 1; min-width: 120px; height: 10px; background: #f0f2f5; border-radius: 6px; overflow: hidden; }
 .scorebar div { height: 100%; }
 .scorebar .u { background: #1f9d6b; } .scorebar .p { background: #e3a008; } .scorebar .n { background: #d14343; }

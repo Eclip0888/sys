@@ -10,7 +10,7 @@
     <div><b>{{ n_answered }}</b><span>evaluated</span></div>
     <div><b>{{ '%.2f'|format(mean_ms) if mean_ms is not none else '—' }}</b><span>engine ms / response</span></div>
   </div>
-  <p class="small">Understood {{ labels['Understood'] }} · Partly {{ labels['Partly understood'] }} · Not {{ labels['Not understood'] }} · no question generated {{ n_qfail }}</p>
+  <p class="small">Understood {{ labels['Understood'] }} · Partly {{ labels['Partly understood'] }} · Not {{ labels['Not understood'] }} · Uncertain (rapid guess) {{ labels['Uncertain (rapid guess)'] }} · no question generated {{ n_qfail }}</p>
   <a class="btn small" href="{{ url_for('admin.export_interactions') }}">Download interactions.csv</a>
 </section>
 <section class="card">

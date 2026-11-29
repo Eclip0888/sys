@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block wrapclass %}chatwrap{% endblock %}
 {% block content %}
-{% set cls = {'Understood': 'u', 'Partly understood': 'p', 'Not understood': 'n'} %}
+{% set cls = {'Understood': 'u', 'Partly understood': 'p', 'Not understood': 'n', 'Uncertain (rapid guess)': 'g'} %}
 <div class="statline">
   <span>Answers checked: <b>{{ n_done }}</b></span>
   <span>Understood: <b>{{ understood }}</b></span>
