@@ -50,7 +50,8 @@ def logout():
 def dashboard():
     its = Interaction.query.all()
     answered = [i for i in its if i.correct is not None]
-    labels = {k: sum(1 for i in answered if i.label == k) for k in ("Understood", "Partly understood", "Not understood")}
+    names = ("Understood", "Partly understood", "Not understood", "Uncertain (rapid guess)")
+    labels = {k: sum(1 for i in answered if i.label == k) for k in names}
     ms = [i.engine_ms for i in answered if i.engine_ms is not None]
     p = engine.Params.from_dict(get_param("live_params")) if get_param("live_params") else engine.Params()
     client = get_client()

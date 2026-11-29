@@ -11,8 +11,8 @@
        C = sum_k p_k pi_k L1^w / sum_k p_k [pi_k L1^w + (1 - pi_k) L0^w]
    p_k = posterior from earlier responses, pi_k = P(U = 1 | theta_k, b),
    L1 = P(X | U = 1) = 1 - s if correct else s,  L0 = P(X | U = 0) = c if correct else 1 - c
-   Label: Understood >= 0.70 > Partly understood >= 0.40 > Not understood; a likely rapid guess is at most
-   "Partly understood", because a guess cannot confirm understanding
+   Label: Understood >= 0.70 > Partly understood >= 0.40 > Not understood; a likely rapid guess is labelled
+   "Uncertain (rapid guess)", because a guess is evidence neither of understanding nor of its absence
 """
 from __future__ import annotations
 
@@ -103,10 +103,16 @@ def comprehension(post_before: np.ndarray, b: float, correct: bool, w: float, p:
     return float(num / den)
 
 
+UNCERTAIN = "Uncertain (rapid guess)"
+
+
 def label(c: float, rapid: bool = False) -> str:
-    """Understood >= 0.70 > Partly understood >= 0.40 > Not understood.  A likely rapid guess cannot confirm
-    understanding, so its label is at most "Partly understood" (the score itself is unchanged)."""
-    if c >= 0.70 and not rapid:
+    """Understood >= 0.70 > Partly understood >= 0.40 > Not understood.  A likely rapid guess carries little
+    information either way (weight omega_min), so it gets its own label instead of a level of understanding;
+    the score is still computed and stored, and the guess still updates theta with its reduced weight."""
+    if rapid:
+        return UNCERTAIN
+    if c >= 0.70:
         return "Understood"
     return "Partly understood" if c >= 0.40 else "Not understood"
 
